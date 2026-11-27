@@ -27,6 +27,7 @@ const dir = "log";
  * @param message - The debug message to log
  */
 function debugLog(message: string): void {
+  console.log(`[Debug]: ${message}`);
   if (process.env.DEBUG_AGAMA === "1" || process.env.DEBUG_AGAMA === "true") {
     console.log(`[Debug]: ${message}`);
   }
@@ -224,16 +225,17 @@ export function getValue(locator): Promise<string> {
 
 export async function waitUntilOverlaySettled(
   action: () => Promise<void>,
-  expectQuestionInterruption = false
+  expectQuestionInterruption = false,
+  disappearTimeout = 180_000,
 ) {
-  const selector = '[role="alert"].agm-main-content-overlay';
-
+  const selector =
+    '[role="alert"].agm-main-content-overlay, button.pf-v6-c-button.pf-m-in-progress';
   const start = Date.now();
 
-  // Start watching for overlay BEFORE executing the action
-  const appearancePromise = page.waitForSelector(selector, { visible: true, timeout: 10000 })
+  const appearancePromise = page
+    .waitForSelector(selector, { visible: true, timeout: 10_000 })
     .catch(() => {
-      debugLog("Overlay did not appear within 10000ms after action. Moving on...");
+      debugLog("8888 Overlay did not appear within 10000ms after action. Moving on...");
       return null;
     });
 
@@ -245,10 +247,12 @@ export async function waitUntilOverlaySettled(
 
   if (appeared && !expectQuestionInterruption) {
     debugLog("Overlay detected. Waiting for it to disappear...");
-    await page.waitForSelector(selector, { hidden: true });
-
-    const duration = Date.now() - start;
-    debugLog(`Overlay cleared after ${duration}ms`);
+    await page.waitForFunction(
+      (sel: string) => !document.querySelector(sel),
+      { timeout: disappearTimeout, polling: 300 },
+      selector,
+    );
+    debugLog(`Overlay cleared after ${Date.now() - start}ms`);
   } else if (appeared && expectQuestionInterruption) {
     debugLog("Overlay expected and not waiting for it to disappear.");
   }
