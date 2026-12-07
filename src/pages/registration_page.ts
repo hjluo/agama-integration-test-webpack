@@ -26,7 +26,19 @@ class RegistrationBasePage {
   }
 
   async register() {
+    const inProgressSelector = ".pf-v6-c-helper-text__item.pf-m-indeterminate";
+
+    const appeared = this.page
+      .waitForSelector(inProgressSelector, { visible: true, timeout: 10_000 })
+      .catch(() => null);
+
     await this.registerButton().click();
+    await appeared;
+
+    await this.page.waitForSelector(inProgressSelector, {
+      hidden: true,
+      timeout: 240_000,
+    });
   }
 }
 

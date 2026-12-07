@@ -1,4 +1,4 @@
-import { it, page, getTextContent, waitUntilOverlaySettled } from "../lib/helpers";
+import { it, page, getTextContent } from "../lib/helpers";
 import { OverviewPage } from "../pages/overview_page";
 import { RegistrationSCCPage, RegistrationCustomPage } from "../pages/registration_page";
 import { ExtensionRegistrationPHubPage } from "../pages/extension_registration_phub_page";
@@ -48,8 +48,8 @@ export function enterProductRegistration({
       productRegistration = new RegistrationSCCPage(page);
       await productRegistration.fillCode(code);
     }
-    await waitUntilOverlaySettled(() => productRegistration.register());
-  });
+    await productRegistration.register();
+  }, 360_000);
 
   if (url?.startsWith("https")) {
     it("should handle HTTPS certificate trust for custom registration server", async function () {
