@@ -1,9 +1,7 @@
-import { it, page, waitOnNewFile } from "../lib/helpers";
+import { it, page, waitOnNewFile, waitOnFile } from "../lib/helpers";
 import { ToolbarPage } from "../pages/toolbar_page";
 import { InstallationSettingsInJsonFormatPage } from "../pages/installation_settings_in_json_format_page";
 import fs from "fs";
-import os from "os";
-import path from "path";
 import assert from "node:assert/strict";
 
 export function showConfiguration() {
@@ -21,14 +19,18 @@ export function showConfiguration() {
 
 export function downloadConfiguration() {
   it("should download the installation configuration", async function () {
+    const downloadFolder = "/root/Downloads";
     const installation = new InstallationSettingsInJsonFormatPage(page);
 
     const downloadedFile = await waitOnNewFile(
       () => installation.downloadConfiguration(),
-      path.join(os.homedir(), "Downloads"),
+      downloadFolder,
       "agama-config-",
     );
-    assert(downloadedFile.length > 0, "No json file has been found in the download directory.");
+
+    await waitOnFile(downloadedFile);
+    const fileSize = fs.statSync(downloadedFile).size;
+    assert(fileSize > 0, `Agama configuration file is empty: ${downloadedFile}`);
 
     const downloadedConfiguration = fs.readFileSync(downloadedFile, "utf8");
     assert(
