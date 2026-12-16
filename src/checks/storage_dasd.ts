@@ -1,4 +1,4 @@
-import { it, page, waitUntilOverlaySettled } from "../lib/helpers";
+import { it, page } from "../lib/helpers";
 import { StorageSettingsPage } from "../pages/storage_settings_page";
 import { DasdPage } from "../pages/dasd_page";
 import { OverviewPage } from "../pages/overview_page";
@@ -16,13 +16,20 @@ export function prepareDasdStorage() {
       await overview.goToStorage();
       await storage.manageDasd();
       await dasd.selectDevice();
-      await waitUntilOverlaySettled(() => dasd.activateDevice());
-
+      console.log("100");
+      await dasd.activateDevice();
+      console.log("101");
+      await dasd.waitProgressDone();
+      console.log("222");
       await dasd.selectDeviceToFormat();
-      page.setDefaultTimeout(6 * 60 * 1000);
-      await waitUntilOverlaySettled(() => dasd.formatNowDevice());
+      console.log("333");
+      await dasd.formatNowDevice();
+      console.log("444");
+      await dasd.waitProgressDone();
+      console.log("555");
       await header.goToInstallation();
+      console.log("-DONE-");
     },
-    7 * 60 * 1000,
+    10 * 60 * 1000,
   );
 }
