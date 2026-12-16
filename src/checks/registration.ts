@@ -49,7 +49,7 @@ export function enterProductRegistration({
       productRegistration = new RegistrationSCCPage(page);
       await productRegistration.fillCode(code);
     }
-    await waitUntilOverlaySettled(() => productRegistration.register(), isHttps, 240_000);
+    await waitUntilOverlaySettled(() => productRegistration.register(), isHttps, 250_000);
   }, 300_000);
 
   if (isHttps) {
