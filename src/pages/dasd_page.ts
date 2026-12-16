@@ -40,4 +40,12 @@ export class DasdPage {
   async formatNowDevice() {
     await this.formatNowDiskButton().click();
   }
+
+  async waitProgressDone(timeout = 6 * 60 * 1000) {
+    const selector = "#progressStatus";
+    await this.page.waitForSelector(selector, { visible: true, timeout: 10_000 }).catch(() => null);
+    console.log("found progressStatus wait it to finish ...");
+    await this.page.waitForSelector(selector, { hidden: true, timeout });
+    console.log("progressStatus finished -8888-");
+  }
 }
