@@ -1,4 +1,10 @@
-import { it, page, getTextContent, waitUntilOverlaySettled } from "../lib/helpers";
+import {
+  it,
+  page,
+  getTextContent,
+  waitUntilOverlaySettled,
+  waitRegistrationSettled,
+} from "../lib/helpers";
 import { OverviewPage } from "../pages/overview_page";
 import { RegistrationSCCPage, RegistrationCustomPage } from "../pages/registration_page";
 import { ExtensionRegistrationPHubPage } from "../pages/extension_registration_phub_page";
@@ -49,8 +55,21 @@ export function enterProductRegistration({
       productRegistration = new RegistrationSCCPage(page);
       await productRegistration.fillCode(code);
     }
-    await waitUntilOverlaySettled(() => productRegistration.register(), isHttps, 240_000);
-  }, 300_000);
+    try {
+      await waitRegistrationSettled(() => productRegistration.register(), 120_000);
+    } finally {
+      const html = await page.evaluate(() => {
+        const el = document.querySelector(".pf-v6-c-helper-text__item.pf-m-indeterminate");
+        const btn = document.querySelector('button[type="submit"]');
+        return {
+          helperHtml: el?.outerHTML ?? null,
+          btnDisabled: btn?.hasAttribute("disabled") ?? null,
+          btnClasses: btn?.className ?? null,
+        };
+      });
+      console.log("[DOM STATE]", JSON.stringify(html));
+    }
+  }, 150_000);
 
   if (isHttps) {
     it("should handle HTTPS certificate trust for custom registration server", async function () {

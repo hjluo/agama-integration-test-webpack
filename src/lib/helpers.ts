@@ -256,6 +256,32 @@ export async function waitUntilOverlaySettled(
   }
 }
 
+export async function waitRegistrationSettled(
+  action: () => Promise<void>,
+  timeout = 60_000,
+) {
+  const selector = "::-p-text(Registration in progress)";
+  const start = Date.now();
+
+  console.log("in wait registration to settle");
+  const appearancePromise = page
+    .waitForSelector(selector, { visible: true, timeout: 10_000 })
+    .catch(() => {
+      debugLog('"Registration in progress" did not appear within 10s. Moving on...');
+      return null;
+    });
+
+  await action();
+  const appeared = await appearancePromise;
+  if (!appeared) return;
+
+  debugLog('"Registration in progress" detected. Waiting for it to disappear...');
+  await page.waitForSelector(selector, { hidden: true, timeout });
+
+  const duration = Date.now() - start;
+  debugLog(`"Registration in progress" cleared after ${duration}ms`);
+}
+
 // eslint-disable-next-line
 export type GConstructor<T = {}> = new (...args: any[]) => T;
 
