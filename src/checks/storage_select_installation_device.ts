@@ -14,7 +14,7 @@ export function addLVMVolumeGroup(disks?: string[]) {
     const header = new HeaderPage(page);
 
     await overview.goToStorage();
-    await storage.selectMoreDevices();
+    await storage.selectAddMoreDevices();
     await storage.addLvmVolumeGroup();
     if (disks)
       for (const disk of disks)

@@ -14,13 +14,13 @@ export function enableEncryption(password: string) {
     const header = new HeaderPage(page);
 
     await overview.goToStorage();
-    await storageSettings.selectEncryption();
-    await storageSettings.changeEncryption();
-    await encryptionSettings.markEncryptTheSystem();
+    await storageSettings.editEncryption();
+    await encryptionSettings.selectEncryptionMode();
+    await encryptionSettings.enableEncryptTheSystem();
     await encryptionSettings.fillPassword(password);
     await encryptionSettings.fillPasswordConfirmation(password);
     await encryptionSettings.accept();
-    await storageSettings.encryptionIsEnabledText().wait();
+    await storageSettings.encryptionIsEnabledLink().wait();
     await header.goToInstallation();
   });
 }
@@ -48,9 +48,9 @@ export function verifyEncryptionEnabled() {
     const storageSettings = new StorageSettingsPage(page);
 
     await overview.goToStorage();
-    await storageSettings.selectEncryption();
-    const elementText = await getTextContent(storageSettings.encryptionIsEnabledText());
-    assert.deepEqual(elementText, "Encryption is enabled");
+    const elementText = await getTextContent(storageSettings.encryptionIsEnabledLink());
+    console.log("222222222222222");
+    assert.deepEqual(elementText, "Encryption: enabled");
     await header.goToInstallation();
   });
 }
@@ -75,13 +75,19 @@ export function disableEncryption() {
     const header = new HeaderPage(page);
 
     await overview.goToStorage();
-    await storageSettings.selectEncryption();
-    await storageSettings.changeEncryption();
-    await encryptionSettings.unmarkEncryptTheSystem();
+    console.log("aa1");
+    await storageSettings.editEncryption();
+    console.log("aa3");
+    await encryptionSettings.selectEncryptionMode();
+    console.log("aa4");
+    await encryptionSettings.disableEncryptTheSystem();
+    console.log("aa5");
     await encryptionSettings.accept();
+    console.log("aa6");
 
-    const elementText = await getTextContent(storageSettings.encryptionIsDisabledText());
-    assert.deepEqual(elementText, "Encryption is disabled");
+    const elementText = await getTextContent(storageSettings.encryptionDisabledLink());
+    assert.deepEqual(elementText, "Encryption: disabled");
+    console.log("disabled 333333333333333");
     await header.goToInstallation();
   });
 }

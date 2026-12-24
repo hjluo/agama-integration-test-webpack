@@ -15,6 +15,7 @@ import {
 
 import { SidebarWithRegistrationPage } from "../pages/sidebar_page";
 import { OverviewWithSidebarPage } from "../pages/overview_with_sidebar_page";
+import { SelfsignedCertificatePage } from "../pages/selfsigned-certificate_page";
 
 export interface RegistrationOptions {
   use_custom?: string;
@@ -54,14 +55,14 @@ export function enterProductRegistration({
 
   if (isHttps) {
     it("should handle HTTPS certificate trust for custom registration server", async function () {
-      const trustRegistration = new TrustRegistrationCertificatePage(page);
+      const trustRegistration = new SelfsignedCertificatePage(page);
       assert.deepEqual(
         await getTextContent(trustRegistration.titleText()),
-        "Registration certificate",
+        "Self-signed certificate",
       );
       assert.match(
         await getTextContent(trustRegistration.questionText()),
-        /Trying to import a self.signed certificate\. Do you want to trust it and register the product\?/,
+        /The registration server uses a self-signed certificate\. Do you want to trust the certificate\?/,
       );
       assert.deepEqual(
         await getTextContent(trustRegistration.issuerText()),

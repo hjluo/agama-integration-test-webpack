@@ -9,6 +9,15 @@ export class EncryptionSettingsPage {
   private readonly encryptTheSystemNotCheckedCheckbox = () =>
     this.page.locator("::-p-aria(Encrypt the system[role='checkbox']):not(:checked)");
 
+  private readonly encryptionModeButton = () =>
+    this.page.locator('button#mode[aria-haspopup="listbox"]');
+
+  private readonly enableEncryptionOption = () =>
+    this.page.locator('[role="listbox"] [role="option"] ::-p-text("Enable")');
+
+  private readonly disableEncryptionOption = () =>
+    this.page.locator('[role="listbox"] [role="option"] ::-p-text("Disable")');
+
   // investigate: aria cannot be used — inputs have no direct aria labels; accessible names come from
   // associated <label> elements via 'for=' attribute. Even 'input::-p-aria(...)' syntax doesn't
   // reliably resolve this relationship. ID selectors are more stable.
@@ -31,6 +40,18 @@ export class EncryptionSettingsPage {
   async unmarkEncryptTheSystem() {
     await this.encryptTheSystemCheckedCheckbox().click();
     await this.encryptTheSystemNotCheckedCheckbox().wait();
+  }
+
+  async selectEncryptionMode() {
+    await this.encryptionModeButton().click();
+  }
+
+  async enableEncryptTheSystem() {
+    await this.enableEncryptionOption().click();
+  }
+
+  async disableEncryptTheSystem() {
+    await this.disableEncryptionOption().click();
   }
 
   async fillPassword(password: string) {

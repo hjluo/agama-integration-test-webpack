@@ -17,7 +17,7 @@ export function setupWholeDiskForHome() {
     const header = new HeaderPage(page);
 
     await overview.goToStorage();
-    await storageSettings.selectMoreDevices();
+    await storageSettings.selectAddMoreDevices();
     await storageSettings.selectAnotherDisk();
     await waitUntilOverlaySettled(() => selectAnotherDisk.addDisk("Add vdb (30 GiB)"));
     await storageSettings.selectDiskNotConfiguredYet();

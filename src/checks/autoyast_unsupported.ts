@@ -18,6 +18,6 @@ export function verifyNotSupported(elements: string[]) {
 export function abort() {
   it("should abort installation", async function () {
     const autoyastUnsupported = new AutoyastUnsupportedPage(page);
-    await autoyastUnsupported.abort();
+    await autoyastUnsupported.skip();
   });
 }

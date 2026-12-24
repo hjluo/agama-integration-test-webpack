@@ -14,7 +14,7 @@ export function configureBootDevice() {
     const header = new HeaderPage(page);
 
     await overview.goToStorage();
-    await storageSettings.selectBootOptions();
+    await storageSettings.selectBootLink();
     await storageSettings.changeBootOptions();
     // Pass option 'value' (here 42 for vdd) instead of 'name (size)' in the select element
     // https://progress.opensuse.org/issues/205914
