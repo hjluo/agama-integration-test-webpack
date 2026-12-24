@@ -17,11 +17,11 @@ async function getColumnIndex(page: Page, tableSelector: string, column: string)
   return index;
 }
 
-async function selectRow(
+export async function selectRow(
   page: Page,
   tableSelector: string,
   column: string,
-  value: string
+  value: string | RegExp
 ): Promise<ElementHandle> {
   const columnIndex = await getColumnIndex(page, tableSelector, column);
   const rows = await page.$$(`${tableSelector} tbody tr`);
@@ -31,8 +31,10 @@ async function selectRow(
     const cell = await row.$(selector);
 
     if (cell) {
-      const cellText = await cell.evaluate((c) => (c as HTMLElement).innerText);
-      if (cellText.trim() === value.trim()) {
+      const cellText = (await cell.evaluate((c) => (c as HTMLElement).innerText)).trim();
+      const isMatch =
+        value instanceof RegExp ? value.test(cellText) : cellText === value.trim();
+      if (isMatch) {
         return row;
       }
     }

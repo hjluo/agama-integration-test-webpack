@@ -9,12 +9,18 @@ export class AutoyastUnsupportedPage {
   private readonly unsupportedElementText = (element: string) =>
     this.page.locator(`::-p-text(${element})`);
 
+  private readonly skipButton = () => this.page.locator('::-p-aria([name="Skip"][role="button"])');
+
   constructor(page: Page) {
     this.page = page;
   }
 
   async abort() {
     await this.abortButton().click();
+  }
+
+  async skip() {
+    await this.skipButton().click();
   }
 
   async continue() {

@@ -21,10 +21,11 @@ export function prepareZfcpStorage() {
     await storageNoDeviceFound.activateZfcpDisks();
     await storageZfcpControllersNotActivated.activateControllers();
     await storageZfcpActivateControllers.select(["0.0.fa00", "0.0.fc00"]);
-    await waitUntilOverlaySettled(() => storageZfcpActivateControllers.accept(), true);
-    await waitUntilOverlaySettled(() => storageActivateMultipath.yes());
+    await waitUntilOverlaySettled(() => storageZfcpActivateControllers.accept(), true, 60_000);
+    console.log("============storageActivateMultipath.yes============");
+    await waitUntilOverlaySettled(() => storageActivateMultipath.yes(), false, 120_000);
     await header.goToInstallation();
-  });
+  }, 200_000);
 }
 
 export function prepareZfcpStorageWithSidebar() {

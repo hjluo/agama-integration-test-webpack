@@ -7,6 +7,8 @@ export class StorageResultPage {
 
   private readonly destructiveActionsList = () => this.page.locator("::-p-text(Actions)");
 
+  private readonly closeButton = () => this.page.locator("::-p-text(Close)");
+
   public readonly destructiveActionText = (name: string) =>
     this.page.locator(`::-p-text(Delete ${name})`);
 
@@ -20,5 +22,9 @@ export class StorageResultPage {
 
   async expandDestructiveActionsList() {
     await this.destructiveActionsListWithSidebar().click();
+  }
+
+  async close() {
+    await this.closeButton().click();
   }
 }

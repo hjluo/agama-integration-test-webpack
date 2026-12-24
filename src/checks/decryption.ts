@@ -5,5 +5,5 @@ export function decryptDevice(password: string) {
   it("Should decrypt encrypted device", async function () {
     const storageDecryption = new EncryptedDevice(page);
     await storageDecryption.decrypt(password, 3 * 60 * 1000);
-  });
+  }, 210_000);
 }

@@ -23,8 +23,10 @@ export class StorageZfcpActivateControllersPage {
   }
 
   async select(controllerIds: string[]) {
+    console.log("select controller ...");
     for (const controllerId of controllerIds) {
       await this.controllerCheckbox(controllerId).click();
+      console.log(`select controller ${controllerId}`);
     }
   }
 }

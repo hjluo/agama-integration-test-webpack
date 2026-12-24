@@ -10,7 +10,17 @@ export class HeaderPage {
   }
 
   async goToInstallation() {
-    await this.installationLink().click();
+    if (this.page.url().endsWith("#/")) return;
+    try {
+      await this.installationLink().click();
+      console.log("installationLink click");
+    } catch (err) {
+      if (this.page.url().endsWith("#/")) {
+        console.log("In err: already navigated to #/");
+        return;
+      }
+      throw err;
+    }
   }
 
   async goToStorage() {

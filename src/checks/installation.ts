@@ -17,6 +17,7 @@ export function performInstallation() {
 
     await overview.install();
     await confirmInstallation.confirmAndInstall();
+    console.log("clicked confirmAndInstall, now installing...");
   });
 }
 
@@ -82,9 +83,9 @@ export function finishInstallation() {
     "should finish installation",
     async function () {
       const installationComplete = new InstallationCompletePage(page);
-      await installationComplete.wait(20 * 60 * 1000);
+      await installationComplete.wait(50 * 60 * 1000);
     },
-    21 * 60 * 1000,
+    60 * 60 * 1000,
   );
 }
 

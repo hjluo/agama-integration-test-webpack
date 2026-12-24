@@ -12,5 +12,6 @@ export class ActivateControllersPage {
 
   async activateControllers() {
     await this.activateControllersLink().click();
+    console.log("activateControllers...");
   }
 }

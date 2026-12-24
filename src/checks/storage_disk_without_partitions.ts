@@ -7,6 +7,7 @@ import { SelectAnotherDiskPage } from "../pages/select_another_disk_page";
 import { SelectAnotherDiskWithSidebarPage } from "../pages/select_another_disk_with_sidebar_page";
 import { ConfigureDiskPage } from "../pages/configure_disk_page";
 import { HeaderPage } from "../pages/header_page";
+import { DriveDetails } from "../pages/drive_details";
 
 export function setupWholeDiskForHome() {
   it("should use without partitions another disk to mount home", async function () {
@@ -15,15 +16,16 @@ export function setupWholeDiskForHome() {
     const selectAnotherDisk = new SelectAnotherDiskPage(page);
     const configureDisk = new ConfigureDiskPage(page);
     const header = new HeaderPage(page);
+    const driveDetails = new DriveDetails(page);
 
     await overview.goToStorage();
-    await storageSettings.selectMoreDevices();
+    await storageSettings.addMoreDevices();
     await storageSettings.selectAnotherDisk();
     await waitUntilOverlaySettled(() => selectAnotherDisk.addDisk("Add vdb (30 GiB)"));
-    await storageSettings.selectDiskNotConfiguredYet();
-    await storageSettings.useTheDiskWithoutPartitions();
+    await driveDetails.formatDevice();
     await configureDisk.fillMountPoint("/home");
     await waitUntilOverlaySettled(() => configureDisk.accept());
+    await driveDetails.close();
     await header.goToInstallation();
   });
 }

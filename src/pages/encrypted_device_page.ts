@@ -14,7 +14,10 @@ export class EncryptedDevice {
   }
 
   async decrypt(password: string, timeout: number) {
+    console.log("11111111111111");
     await this.encryptionPasswordInput().setTimeout(timeout).fill(password);
+    console.log("22222222222222");
     await this.decryptButton().click();
+    console.log("33333333333333333");
   }
 }

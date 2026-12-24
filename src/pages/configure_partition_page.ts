@@ -3,7 +3,8 @@ import { type Page } from "puppeteer-core";
 export class ConfigurePartitionPage {
   private readonly page: Page;
 
-  private readonly sizeModeButton = () => this.page.locator("::-p-aria(Size[role='button'])");
+  private readonly sizeModeButton = () => this.page.locator("#sizeMode");
+
   private readonly fixedOption = () =>
     this.page.locator("::-p-aria(Fixed Set a specific size[role='option'])");
 

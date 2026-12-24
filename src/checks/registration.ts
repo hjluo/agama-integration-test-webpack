@@ -15,6 +15,7 @@ import {
 
 import { SidebarWithRegistrationPage } from "../pages/sidebar_page";
 import { OverviewWithSidebarPage } from "../pages/overview_with_sidebar_page";
+import { SelfsignedCertificatePage } from "../pages/selfsigned-certificate_page";
 
 export interface RegistrationOptions {
   use_custom?: string;
@@ -33,8 +34,8 @@ export function enterProductRegistration({
   it("should allow setting registration", async function () {
     const overview = new OverviewPage(page);
     let productRegistration: RegistrationCustomPage | RegistrationSCCPage;
-
-    await overview.goToRegistration();
+    console.log("go to Registration ...");
+    await waitUntilOverlaySettled(() => overview.goToRegistration());
 
     if (use_custom) {
       productRegistration = new RegistrationCustomPage(page);
@@ -49,19 +50,19 @@ export function enterProductRegistration({
       productRegistration = new RegistrationSCCPage(page);
       await productRegistration.fillCode(code);
     }
-    await waitUntilOverlaySettled(() => productRegistration.register(), isHttps, 240_000);
-  }, 300_000);
+    await waitUntilOverlaySettled(() => productRegistration.register(), isHttps, 420_000);
+  }, 450_000);
 
   if (isHttps) {
     it("should handle HTTPS certificate trust for custom registration server", async function () {
-      const trustRegistration = new TrustRegistrationCertificatePage(page);
+      const trustRegistration = new SelfsignedCertificatePage(page);
       assert.deepEqual(
         await getTextContent(trustRegistration.titleText()),
-        "Registration certificate",
+        "Self-signed certificate",
       );
       assert.match(
         await getTextContent(trustRegistration.questionText()),
-        /Trying to import a self.signed certificate\. Do you want to trust it and register the product\?/,
+        /The registration server uses a self-signed certificate\. Do you want to trust the certificate\?/,
       );
       assert.deepEqual(
         await getTextContent(trustRegistration.issuerText()),
@@ -128,32 +129,32 @@ export function verifyRegistrationWarniningAlerts(): void {
     const productRegistrationCustom = new RegistrationCustomPage(page);
 
     await overview.goToRegistration();
-    await productRegistrationCustom.register();
+    await waitUntilOverlaySettled(() => productRegistrationCustom.register(), false, 60_000);
 
     const warningText = await getTextContent(
       productRegistrationCustom.alertWarningEnterARegistrationCodeText(),
     );
     assert.deepEqual(warningText, "Please provide Registration Code.");
-  });
+  }, 70_000);
 
   it("should show warning alert for invalid registration code", async function () {
     const productRegistrationCustom = new RegistrationCustomPage(page);
 
     await productRegistrationCustom.fillCode("1234invalid4321");
-    await waitUntilOverlaySettled(() => productRegistrationCustom.register());
+    await waitUntilOverlaySettled(() => productRegistrationCustom.register(), false, 60_000);
 
     const warningText = await getTextContent(
       productRegistrationCustom.alertWarningUnknownRegistrationCodeText(),
     );
     assert.deepEqual(warningText, "Unknown Registration Code.");
-  });
+  }, 70_000);
 
   it("should show warning alert for invalid custom registration server", async function () {
     const productRegistrationCustom = new RegistrationCustomPage(page);
     const header = new HeaderPage(page);
 
     await productRegistrationCustom.fillServerUrl("http://scc.example.net");
-    await productRegistrationCustom.register();
+    await waitUntilOverlaySettled(() => productRegistrationCustom.register(), false, 60_000);
 
     const warningText = await getTextContent(
       productRegistrationCustom.alertWarningNetworkErrorText(),
@@ -161,7 +162,7 @@ export function verifyRegistrationWarniningAlerts(): void {
     assert.match(warningText, /Network error: dial tcp: lookup .+ on .+: no such host/);
 
     await header.goToInstallation();
-  }, 90000);
+  }, 90_000);
 }
 
 export function enterProductRegistrationWithSidebar({

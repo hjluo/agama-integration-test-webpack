@@ -26,14 +26,20 @@ export class ZfcpPage {
   }
 
   async activateDevice(channelId: string) {
+    console.log("in activateDevice");
     const rowActions = channelId === "0.0.fa00" ? this.faDisk() : this.fcDisk();
     await rowActions.click();
+    console.log("0000 rowActions.click");
     await this.activateDisk().click();
+    console.log("2222 activateDisk.click");
     await this.zfcpDisk(channelId).setTimeout(90000).wait();
+    console.log("333 zfcpDisk.wait");
   }
 
   async activateMultipath() {
+    console.log("0000 activated Multipath");
     await this.enableMultipathButton().setTimeout(40000).click();
+    console.log("1111 activated Multipath");
   }
 
   async back() {
