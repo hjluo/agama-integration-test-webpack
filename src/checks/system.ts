@@ -42,5 +42,6 @@ export function configureTimeSynchronizationServers(serverAddresses: string[]) {
     for (const server of serverAddresses) await system.addServerAddress(server);
     await system.accept();
     await header.goToInstallation();
+    console.log("111 gotoInstallation");
   });
 }

@@ -10,8 +10,19 @@ export class HeaderPage {
   }
 
   async goToInstallation() {
+    console.log(`page.url=${this.page.url()}`);
     if (this.page.url().endsWith("#/")) return;
-    await this.installationLink().click();
+
+    try {
+      await this.installationLink().click();
+      console.log("installationLink click");
+    } catch (err) {
+      if (this.page.url().endsWith("#/")) {
+        console.log("already navigated to #/");
+        return;
+      }
+      throw err;
+    }
   }
 
   async goToStorage() {
